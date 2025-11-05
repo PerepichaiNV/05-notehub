@@ -1,6 +1,5 @@
-// src/services/noteService.ts
 import axios, { AxiosResponse } from 'axios';
-import type { Note, FetchNotesResponse, NoteTag } from '../types/note';
+import type { Note, NoteTag } from '../types/note';
 
 const BASE_URL = 'https://notehub-public.goit.study/api';
 const TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN;
@@ -12,10 +11,15 @@ const axiosInstance = axios.create({
   },
 });
 
-interface FetchNotesParams {
+export interface FetchNotesParams {
   page: number;
   perPage: number;
   search: string;
+}
+
+export interface FetchNotesResponse {
+  notes: Note[];
+  totalPages: number;
 }
 
 export const fetchNotes = async ({
@@ -40,7 +44,7 @@ export const createNote = async (payload: CreateNoteParams): Promise<Note> => {
   return data;
 };
 
-export const deleteNote = async (id: number): Promise<Note> => {
-  const { data }: AxiosResponse<Note> = await axiosInstance.delete(`/notes/${id}`);
+export const deleteNote = async (id: string): Promise<Note> => {
+   const { data }: AxiosResponse<Note> = await axiosInstance.delete(`/notes/${id}`);
   return data;
 };

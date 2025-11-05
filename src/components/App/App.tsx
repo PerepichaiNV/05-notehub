@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { fetchNotes } from '../../services/noteService';
-import type { FetchNotesResponse } from '../../types/note';
+import { fetchNotes, type FetchNotesResponse } from '../../services/noteService';
 import NoteList from '../NoteList/NoteList';
 import Pagination from '../Pagination/Pagination';
 import SearchBox from '../SearchBox/SearchBox';
@@ -32,10 +31,15 @@ const App: React.FC = () => {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
+  const handleSearchChange = (val: string) => {
+    setSearch(val);
+    setPage(1);
+  };
+
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
-        <SearchBox value={search} onChange={(val) => setSearch(val)} />
+        <SearchBox value={search} onChange={handleSearchChange} />
 
         {data?.totalPages && data.totalPages > 1 && (
           <Pagination
